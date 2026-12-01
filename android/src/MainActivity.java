@@ -182,6 +182,7 @@ public final class MainActivity extends Activity {
                 case "/index.html": mime = "text/html"; encoding = "utf-8"; break;
                 case "/style.css": mime = "text/css"; encoding = "utf-8"; break;
                 case "/locale.js":
+                case "/routine.js":
                 case "/app.js": mime = "text/javascript"; encoding = "utf-8"; break;
                 case "/art.png": mime = "image/png"; break;
                 case "/fonts/Manrope.ttf": mime = "font/ttf"; break;

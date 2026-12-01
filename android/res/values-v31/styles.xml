@@ -9,6 +9,6 @@
         <item name="android:colorAccent">#CAA6FF</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowSplashScreenBackground">#100C19</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/app_icon</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher_foreground</item>
     </style>
 </resources>

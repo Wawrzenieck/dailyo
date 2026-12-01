@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="device.js"></script>
   <script defer src="locale.js"></script>
+  <script defer src="routine.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -34,6 +35,8 @@
       <header class="sheet-header"><div><h1 id="editor-title"></h1><p id="editor-description"></p></div><button type="button" id="close-editor" class="icon-button" data-action="close-editor" data-icon="close" data-label="close" autofocus></button></header>
       <label class="field" for="title" data-text="activity"></label>
       <input id="title" type="text" maxlength="70" required autocomplete="off" enterkeyhint="next">
+      <label class="field optional-field" for="notes" data-text="blockNotes"></label>
+      <textarea id="notes" rows="2" maxlength="500" autocomplete="off"></textarea>
       <div class="time-fields">
         <div><label class="field" for="start" data-text="start"></label><input id="start" type="time" required></div>
         <div><label class="field" for="end" data-text="end"></label><input id="end" type="time" required></div>
@@ -45,11 +48,13 @@
       <fieldset>
         <legend data-text="category"></legend>
         <div id="edit-categories" class="edit-categories"></div>
+        <button type="button" class="text-button inline-category" data-action="new-category"><span data-icon="plus"></span><span data-text="newCategory"></span></button>
       </fieldset>
       <p id="editor-error" class="form-error" role="alert" hidden></p>
       <div class="sheet-actions">
         <button type="submit" class="primary-button" data-text="saveBlock"></button>
         <div id="edit-actions" class="edit-actions">
+          <button type="button" class="text-button" data-action="editor-move"><span data-icon="grip"></span><span data-text="moveBlock"></span></button>
           <button type="button" class="text-button" data-action="duplicate"><span data-icon="copy"></span><span data-text="duplicate"></span></button>
           <button type="button" class="text-button danger" data-action="ask-delete"><span data-icon="trash"></span><span data-text="delete"></span></button>
         </div>
@@ -57,9 +62,36 @@
     </form>
   </dialog>
 
+  <dialog id="category-editor" class="sheet" aria-labelledby="category-editor-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <form id="category-form" class="sheet-form">
+      <header class="sheet-header"><div><h1 id="category-editor-title"></h1><p data-text="categoryHelp"></p></div><button type="button" class="icon-button" data-action="close-category" data-icon="close" data-label="close" autofocus></button></header>
+      <label class="field" for="category-name" data-text="categoryName"></label>
+      <input id="category-name" type="text" required maxlength="36" autocomplete="off">
+      <div id="category-preview" class="category-preview glass"></div>
+      <fieldset>
+        <legend data-text="categoryIcon"></legend>
+        <div id="icon-choices" class="icon-choices"></div>
+      </fieldset>
+      <fieldset>
+        <legend data-text="backgroundColor"></legend>
+        <div class="color-options">
+          <div id="color-swatches" class="color-swatches"></div>
+          <label class="custom-color"><span data-text="customColor"></span><input type="color" id="category-color" value="#bc91f4"></label>
+        </div>
+      </fieldset>
+      <p id="category-error" class="form-error" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="submit" class="primary-button" data-text="saveCategory"></button>
+        <button type="button" class="text-button danger" id="delete-category" data-action="ask-category-delete"><span data-icon="trash"></span><span data-text="deleteCategory"></span></button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="confirm" class="sheet confirm" aria-labelledby="confirm-title" aria-describedby="confirm-description">
     <form method="dialog" class="sheet-form">
       <header class="sheet-header"><div><h1 id="confirm-title"></h1><p id="confirm-description"></p></div></header>
+      <ul id="confirm-details" class="confirm-details" hidden></ul>
       <div class="confirm-actions"><button value="cancel" class="secondary-button" data-text="cancel" autofocus></button><button id="confirm-button" value="accept" class="danger-button"></button></div>
     </form>
   </dialog>

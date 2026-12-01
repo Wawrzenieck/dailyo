@@ -14,11 +14,13 @@ O Dailyo requer Android 8.0 (API 26) ou superior e Android System WebView atuali
 
 ## Como funciona
 
-- Toque em **+** para criar um bloco. Defina início e fim, escolha um ou mais dias e selecione um ícone de categoria animado.
+- Toque em **+** para criar um bloco. Defina início e fim, escolha um ou mais dias e selecione uma categoria. Você pode acrescentar uma descrição opcional abaixo do título.
 - Toque em um bloco para editar seus horários, duplicá-lo em outros dias ou removê-lo. Um bloco pode atravessar a meia-noite. O Dailyo avisa se houver conflito antes de salvar.
-- Abra a aba **Semana** para ver toda a grade. Toque no nome de um dia para abrir a rotina daquele dia.
+- Arraste o bloco pelo controle de seis pontos ou toque nele para escolher a posição em qualquer dia. Mover um bloco recorrente altera só a ocorrência escolhida. O Dailyo mostra os novos horários e pede confirmação se precisar atrasar outros blocos para abrir espaço.
+- Em **Categorias**, crie uma categoria com nome, cor de fundo e um entre 24 ícones animados. Você também pode editar ou excluir suas categorias.
+- Abra a aba **Semana** para ver a grade com um ícone em cada bloco. Toque no nome de um dia para abrir a rotina daquele dia.
 - Em **Configurações → Idioma**, siga o idioma do aparelho ou escolha português, inglês, espanhol, francês, alemão ou italiano. O Dailyo usa inglês quando o idioma do aparelho está fora dessa lista.
-- Em **Configurações → Backup da rotina**, salve um arquivo JSON ou envie uma cópia pelo menu de compartilhamento do Android. **Restaurar backup** abre um JSON do Dailyo e pede confirmação antes de substituir a rotina atual.
+- Em **Configurações → Backup da rotina**, salve um arquivo JSON ou envie uma cópia pelo menu de compartilhamento do Android. O backup inclui descrições e categorias personalizadas. Você pode restaurar arquivos do Dailyo 1.0.0, com confirmação antes de substituir a rotina atual.
 
 ## Compilação no Windows
 

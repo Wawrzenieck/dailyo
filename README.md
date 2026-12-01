@@ -14,11 +14,13 @@ Dailyo requires Android 8.0 (API 26) or later and an up-to-date Android System W
 
 ## How it works
 
-- Tap **+** to create a block. Set the start and end, pick one or more days, and choose an animated category icon.
+- Tap **+** to create a block. Set the start and end, pick one or more days, and choose a category. You can add an optional description below the block title.
 - Tap a block to edit its schedule, duplicate it onto other days, or remove it. A block can run overnight, and Dailyo flags time conflicts before saving.
-- Open **Week** to see the whole schedule. Tap any day heading to open that day.
+- Drag a block by its six-dot handle, or tap the handle and choose a position on any day. Moving a recurring block changes only the chosen occurrence. Dailyo shows and confirms any later start times needed to make room.
+- In **Categories**, create a category with a name, a background color, and one of 24 animated icons. A custom category can be edited or removed.
+- Open **Week** to see the whole schedule with an icon in each block. Tap a day heading to open that day.
 - In **Settings → Language**, follow your device language or choose English, Portuguese, Spanish, French, German, or Italian. Dailyo uses English when the device language is unavailable.
-- In **Settings → Routine backup**, save a JSON file or share it through the Android share sheet. **Restore backup** opens a Dailyo JSON file and asks for confirmation before replacing the current routine.
+- In **Settings → Routine backup**, save a JSON file or share it through the Android share sheet. Backups include descriptions and custom categories. Restore supports files from Dailyo 1.0.0 and asks for confirmation before replacing the current routine.
 
 ## Build on Windows
 
