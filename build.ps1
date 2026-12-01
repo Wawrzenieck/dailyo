@@ -45,11 +45,13 @@ $base = Join-Path $stage 'base.apk'
 $aligned = Join-Path $stage 'aligned.apk'
 $javaFiles = @(Get-ChildItem -LiteralPath (Join-Path $android 'src') -Filter '*.java' | ForEach-Object FullName)
 Invoke-BuildTool (Join-Path $BuildTools 'aapt2.exe') @('compile', '--dir', (Join-Path $android 'res'), '-o', $resources)
-Invoke-BuildTool (Join-Path $BuildTools 'aapt2.exe') @('link', '-o', $base, '-I', $platform, '--manifest', (Join-Path $android 'AndroidManifest.xml'), '-A', $assets, $resources)
+Invoke-BuildTool (Join-Path $BuildTools 'aapt2.exe') @('link', '-o', $base, '-I', $platform, '--manifest', (Join-Path $android 'AndroidManifest.xml'), $resources)
 Invoke-BuildTool (Join-Path $JavaHome 'bin/javac.exe') (@('--release', '8', '-encoding', 'UTF-8', '-classpath', $platform, '-d', $classes) + $javaFiles)
 $bytecode = @(Get-ChildItem -LiteralPath $classes -Filter '*.class' -Recurse | ForEach-Object FullName)
 Invoke-BuildTool (Join-Path $BuildTools 'd8.bat') (@('--release', '--lib', $platform, '--min-api', '26', '--output', $dex) + $bytecode)
-Invoke-BuildTool (Join-Path $JavaHome 'bin/jar.exe') @('uf', $base, '-C', $dex, 'classes.dex')
+# The JDK archive tool keeps nested asset paths slash-separated on Windows.
+Copy-Item -LiteralPath $assets -Destination (Join-Path $stage 'assets') -Recurse
+Invoke-BuildTool (Join-Path $JavaHome 'bin/jar.exe') @('uf', $base, '-C', $stage, 'assets', '-C', $dex, 'classes.dex')
 Invoke-BuildTool (Join-Path $BuildTools 'zipalign.exe') @('-P', '16', '-f', '4', $base, $aligned)
 if ($Keystore) {
     Invoke-BuildTool (Join-Path $BuildTools 'apksigner.bat') @('sign', '--ks', $Keystore, '--ks-key-alias', $KeyAlias, '--ks-pass', 'env:DAILYO_STORE_PASSWORD', '--out', $OutFile, $aligned)
