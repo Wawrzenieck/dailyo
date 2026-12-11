@@ -22,6 +22,10 @@ Dailyo requires Android 8.0 (API 26) or later and an up-to-date Android System W
 - In **Settings → Language**, follow your device language or choose English, Portuguese, Spanish, French, German, or Italian. Dailyo uses English when the device language is unavailable.
 - In **Settings → Routine backup**, save a JSON file or share it through the Android share sheet. Backups include descriptions and custom categories. Restore supports files from Dailyo 1.0.0 and asks for confirmation before replacing the current routine.
 
+## Visual family
+
+Graphite surfaces, two-sided rim lighting, a floating dock and short motion define the shared Liquid Glass material in [glass.css](dist/glass.css). Dailyo’s blue highlights, amber detail and stacked time-block mark are defined separately in [style.css](dist/style.css).
+
 ## Build on Windows
 
 Install JDK 17, Android SDK Platform 35, Android SDK Build-Tools 35.0.0, and PowerShell 7. Set JAVA_HOME and ANDROID_HOME to their installation directories. Run from the repository root.

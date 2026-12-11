@@ -3,15 +3,15 @@
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
     <path android:pathData="M30,67L54,81L78,67"
-        android:strokeColor="#AA79FF" android:strokeWidth="5.5"
+        android:strokeColor="#F6CA93" android:strokeWidth="5.5"
         android:strokeLineCap="round" android:strokeLineJoin="round" />
     <path android:pathData="M30,55L54,69L78,55"
-        android:strokeColor="#D3ADFF" android:strokeWidth="5.5"
+        android:strokeColor="#A8D2FF" android:strokeWidth="5.5"
         android:strokeLineCap="round" android:strokeLineJoin="round" />
     <path android:pathData="M30.8,41.8L51.5,29.5Q54,28 56.5,29.5L77.2,41.8Q81,44 77.2,46.2L56.5,58.5Q54,60 51.5,58.5L30.8,46.2Q27,44 30.8,41.8Z">
         <aapt:attr name="android:fillColor">
             <gradient android:startX="36" android:startY="28" android:endX="70" android:endY="62"
-                android:startColor="#F9EAFF" android:endColor="#BF93FF" android:type="linear" />
+                android:startColor="#F4FAFF" android:endColor="#9DC4F5" android:type="linear" />
         </aapt:attr>
     </path>
 </vector>

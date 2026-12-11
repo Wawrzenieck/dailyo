@@ -22,6 +22,10 @@ O Dailyo requer Android 8.0 (API 26) ou superior e Android System WebView atuali
 - Em **Configurações → Idioma**, siga o idioma do aparelho ou escolha português, inglês, espanhol, francês, alemão ou italiano. O Dailyo usa inglês quando o idioma do aparelho está fora dessa lista.
 - Em **Configurações → Backup da rotina**, salve um arquivo JSON ou envie uma cópia pelo menu de compartilhamento do Android. O backup inclui descrições e categorias personalizadas. Você pode restaurar arquivos do Dailyo 1.0.0, com confirmação antes de substituir a rotina atual.
 
+## Família visual
+
+Base grafite, bordas iluminadas em duas direções, dock flutuante e movimentos curtos formam a linguagem comum de Liquid Glass em [glass.css](dist/glass.css). Os reflexos azuis, o detalhe âmbar e o símbolo de blocos empilhados dão identidade ao Dailyo em [style.css](dist/style.css).
+
 ## Compilação no Windows
 
 Instale o JDK 17, a plataforma Android SDK 35, o Android SDK Build-Tools 35.0.0 e o PowerShell 7. Configure JAVA_HOME e ANDROID_HOME com as respectivas pastas de instalação. Na raiz do repositório, execute o comando abaixo.

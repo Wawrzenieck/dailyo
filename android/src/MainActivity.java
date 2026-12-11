@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
     private static final String HOST = "dailyo.local";
     private static final String ORIGIN = "https://" + HOST;
-    private static final int SURFACE = Color.rgb(16, 12, 25);
+    private static final int SURFACE = Color.rgb(11, 16, 24);
     private static final int PICK_BACKUP = 4201;
     private static final int CREATE_BACKUP = 4202;
     private static final int BACKUP_LIMIT = 2 * 1024 * 1024;
@@ -180,11 +180,11 @@ public final class MainActivity extends Activity {
             String encoding = null;
             switch (path == null ? "" : path) {
                 case "/index.html": mime = "text/html"; encoding = "utf-8"; break;
+                case "/glass.css":
                 case "/style.css": mime = "text/css"; encoding = "utf-8"; break;
                 case "/locale.js":
                 case "/routine.js":
                 case "/app.js": mime = "text/javascript"; encoding = "utf-8"; break;
-                case "/art.png": mime = "image/png"; break;
                 case "/fonts/Manrope.ttf": mime = "font/ttf"; break;
                 default: return unavailable();
             }

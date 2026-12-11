@@ -3,7 +3,7 @@
 const $ = (selector, element = document) => element.querySelector(selector);
 const $$ = (selector, element = document) => [...element.querySelectorAll(selector)];
 const icons = {
-  logo: '<path d="M5 9.3 12 5l7 4.3-7 4.3z" fill="currentColor" fill-opacity=".8"/><path d="m5 12.8 7 4.3 7-4.3M5 16.3l7 4.2 7-4.2"/>',
+  logo: '<path d="M5 9.3 12 5l7 4.3-7 4.3z" fill="currentColor" fill-opacity=".8"/><path d="m5 12.8 7 4.3 7-4.3"/><path d="M5 16.3l7 4.2 7-4.2"/>',
   routine: '<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 9h8m-8 4h5m-5 4h3"/>',
   week: '<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M8 3.5v4m8-4v4m-12.5 3h17m-12 4h2m3 0h2m-7 3h2"/>',
   categories: '<rect x="4" y="4" width="6" height="6" rx="1.8"/><rect x="14" y="4" width="6" height="6" rx="1.8"/><rect x="4" y="14" width="6" height="6" rx="1.8"/><rect x="14" y="14" width="6" height="6" rx="1.8"/>',
@@ -54,7 +54,7 @@ const iconMotion = {
   bike: 'glide', plane: 'glide', plant: 'bloom', sun: 'focus', home: 'work', bag: 'sway',
   paw: 'heart', health: 'pulse', art: 'sway', headphones: 'pulse', camera: 'pulse', people: 'bloom',
 };
-const palette = ['#bc91f4', '#8faff6', '#5ba9f4', '#60c8bf', '#81cf99', '#afd26f', '#e2cf66', '#f3a45e', '#ef827e', '#ee8ebd', '#bd87d7', '#a8b2c6'];
+const palette = ['#8faff6', '#bc91f4', '#5ba9f4', '#60c8bf', '#81cf99', '#afd26f', '#e2cf66', '#f3a45e', '#ef827e', '#ee8ebd', '#bd87d7', '#a8b2c6'];
 const defaultCategories = categoryIds.map(id => ({ id, icon: id }));
 const monday = Date.UTC(2024, 0, 1, 12);
 const storageKey = 'dailyo-state-v1';
@@ -369,7 +369,7 @@ function renderSettings() {
 }
 
 function artMarkup() {
-  return '<div class="art-glow"></div><div class="art-stack"><i></i><i></i><i></i><i></i></div><img class="art-image" src="art.png" alt="">';
+  return '<div class="art-halo" aria-hidden="true"></div><div class="art-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
 }
 
 function renderIntro(moveFocus = false) {
@@ -390,18 +390,7 @@ function renderIntro(moveFocus = false) {
     + '</div><h1 tabindex="-1">' + escape(t('introTitle' + number)) + '</h1><p>' + escape(t('introText' + number))
     + '</p></div><footer class="intro-actions">' + buttons
     + (number > 1 ? dataButton('intro-back', 'back', 'back', 'text-button') : '') + '</footer></div>';
-  bindArt(intro);
   if (moveFocus) $('h1', intro).focus({ preventScroll: true });
-}
-
-function bindArt(root) {
-  const image = $('.art-image', root);
-  if (!image) return;
-  function ready() {
-    if (image.naturalWidth) image.parentElement.classList.add('has-art');
-  }
-  if (image.complete) ready();
-  else image.addEventListener('load', ready, { once: true });
 }
 
 function render(moveFocus = false) {
@@ -417,7 +406,6 @@ function render(moveFocus = false) {
   if (activeView === 'categories') renderCategories();
   if (activeView === 'settings') renderSettings();
   syncLabels();
-  bindArt(main);
   if (moveFocus) {
     window.scrollTo(0, 0);
     const heading = $('h1', main);

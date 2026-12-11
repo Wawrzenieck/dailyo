@@ -5,7 +5,7 @@
     <path android:pathData="M0,0H108V108H0Z">
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="31" android:centerY="24" android:gradientRadius="92"
-                android:startColor="#633C9D" android:centerColor="#402367" android:endColor="#2A1747" />
+                android:startColor="#527DAF" android:centerColor="#263F64" android:endColor="#111C30" />
         </aapt:attr>
     </path>
 </vector>

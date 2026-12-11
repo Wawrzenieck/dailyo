@@ -1,0 +1,38 @@
+/* Shared glass material. Each app supplies its own accent and artwork. */
+:root {
+  color-scheme: dark;
+  --canvas: #0b1018;
+  --surface: #141d2b;
+  --surface-raised: #202e40;
+  --text: #f4f7fe;
+  --soft: #d3e0f3;
+  --muted: #afbdd0;
+  --outline: #c4d9f32e;
+  --glass-edge: #c3ddff63;
+  --separator: #b5cce71e;
+  --control-fill: #b6ccec0d;
+  --control-hover: #bfd8fa24;
+
+  --glass-radius: 24px;
+  --glass-radius-small: 15px;
+  --glass-rim: inset 0 1px 0 #f2f8ff3b, inset 1px 0 0 #c6def51b, inset -1px -1px 0 #7abfff22;
+  --glass-light: radial-gradient(ellipse at 7% 0, #d5e9ff1d, transparent 57%),
+    radial-gradient(ellipse at 100% 100%, #82c3ff12, transparent 55%);
+  --in-oklab: ;
+  --glass-fill: linear-gradient(155deg var(--in-oklab), #202c3c, var(--surface) 83%);
+  --glass-translucent: linear-gradient(153deg, #213044d9, #122031bf 81%);
+  --glass-shadow: 0 4px 10px #02061236, 0 15px 35px #02061242;
+  --glass-floating-shadow: 0 5px 14px #02061260, 0 18px 40px #02061275;
+  --glass-blur: blur(18px) saturate(142%);
+  --glass-ease: cubic-bezier(.18, .77, .25, 1.06);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root { --in-oklab: in oklab; }
+}
+
+.glass {
+  border: 1px solid var(--outline);
+  background: var(--glass-light), var(--glass-fill);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
